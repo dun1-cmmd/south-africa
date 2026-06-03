@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌍 Southern Africa Explorer | Safaris • Self-Drive • Corporate Travel</title>
+    <meta name="description" content="Complete Southern Africa travel guide: South Africa, Namibia, Botswana, Zimbabwe, Zambia. 4x4 self-drive expeditions, Victoria Falls, Okavango Delta, corporate retreat planning, safety briefings.">
+    <meta name="keywords" content="Southern Africa travel, Namibia self-drive, Okavango Delta, Victoria Falls, Cape Town, 4x4 safari, corporate retreat, Botswana">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f0e6;
+            color: #2c2b28;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #b5651a 0%, #d4a373 100%);
+            color: white;
+            padding: 48px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "🦁🐘🏜️";
+            position: absolute;
+            bottom: 0;
+            right: 20px;
+            font-size: 80px;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+
+        .main-nav {
+            background: #2c2b28;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 20px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #e0d6c8;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background: #b5651a;
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: #d4a373;
+            color: #2c2b28;
+            font-weight: bold;
+        }
+
+        .section {
+            display: none;
+            padding: 48px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 28px;
+            color: #b5651a;
+            border-left: 5px solid #d4a373;
+            padding-left: 20px;
+        }
+
+        h3 {
+            color: #b5651a;
+            margin: 16px 0 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            transition: transform 0.25s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .info-box ul, .visa-card ul {
+            padding-left: 24px;
+            margin: 12px 0;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+        }
+
+        .visa-card {
+            background: #fef7e0;
+            border-left: 4px solid #d4a373;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .health-notice {
+            background: #fff1f0;
+            border-left: 4px solid #dc3545;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 24px;
+        }
+
+        .itinerary-day {
+            background: #fef4e8;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid #d4a373;
+        }
+
+        .itinerary-day strong {
+            color: #b5651a;
+        }
+
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .budget-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .budget-table td:first-child {
+            font-weight: bold;
+            width: 50%;
+        }
+
+        .inquiry-form {
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .inquiry-form input, .inquiry-form select, .inquiry-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .inquiry-form button {
+            background: #b5651a;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .inquiry-form button:hover {
+            background: #d4a373;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .legal-waiver {
+            background: #f8f9fa;
+            border: 2px solid #dc3545;
+            padding: 24px;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: #2c2b28;
+            color: #aaa;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            header h1 { font-size: 1.8rem; }
+            .nav-btn { padding: 5px 10px; font-size: 0.7rem; }
+            h2 { font-size: 1.5rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>🌍 Southern Africa Explorer</h1>
+        <p>South Africa • Namibia • Botswana • Zimbabwe • Zambia — Self-Drive • Safaris • Corporate Retreats</p>
+        <div class="badge">🏜️ Namib Desert | 🦁 Okavango Delta | 🌊 Victoria Falls | 🚙 4x4 Expeditions</div>
+    </div>
+</header>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <button class="nav-btn active" data-section="countries">🌍 8+ Nations</button>
+        <button class="nav-btn" data-section="itinerary">🗺️ 3-Week Hybrid Route</button>
+        <button class="nav-btn" data-section="namibia">🏜️ Namibia Self-Drive</button>
+        <button class="nav-btn" data-section="seasons">📅 Year-Round Guide</button>
+        <button class="nav-btn" data-section="safety">🛡️ Safety & Waiver</button>
+        <button class="nav-btn" data-section="budget">💰 Budget & Insurance</button>
+        <button class="nav-btn" data-section="inquiry">📝 Plan Corporate Trip</button>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- COUNTRIES SECTION -->
+    <section id="countries-section" class="section active">
+        <h2>🌍 Southern African Nations</h2>
+        <div class="grid" id="countries-grid"></div>
+        <div class="health-notice" style="margin-top: 30px; background: #e8f5e9;">
+            🌟 <strong>Regional Overview:</strong> Southern Africa spans from the Tropic of Capricorn to the southern tip of the continent. Home to the oldest landscapes on Earth, massive mineral wealth, and world-class wildlife reserves.
+        </div>
+    </section>
+
+    <!-- 3-WEEK HYBRID ITINERARY -->
+    <section id="itinerary-section" class="section">
+        <h2>🗺️ 3-Week Hybrid Expedition (Self-Drive + Fly-In)</h2>
+        <div class="info-box">
+            <h3>📍 Route Overview</h3>
+            <p><strong>Week 1:</strong> Cape Town (Self-drive car) — Maritime history, Cape of Good Hope, Garden Route.<br>
+            <strong>Week 2:</strong> Namibia (4x4 Self-drive) — Sossusvlei, Skeleton Coast, Damaraland.<br>
+            <strong>Week 3:</strong> Botswana & Victoria Falls (Fly-in guided) — Okavango Delta, Chobe, Victoria Falls.</p>
+        </div>
+        <div class="itinerary-day"><strong>Week 1 (Cape Town):</strong> Explore Cape Peninsula, Chapman's Peak Drive, Simon's Town penguins. Stay in boutique hotels.</div>
+        <div class="itinerary-day"><strong>Day 8-9: Fly CPT→WDH. Pick up 4x4.</strong> Drive to Sossusvlei via Spreetshoogte Pass. Camp at Sesriem.</div>
+        <div class="itinerary-day"><strong>Day 10-11: Sossusvlei & Deadvlei.</strong> Climb Dune 45, navigate 4x4 sand tracks to Deadvlei's dead camel thorn trees.</div>
+        <div class="itinerary-day"><strong>Day 12: Drive to Swakopmund.</strong> Via Solitaire (famous apple crumble). Explore moon landscape of Kuiseb Canyon.</div>
+        <div class="itinerary-day"><strong>Day 13: Skeleton Coast.</strong> Cape Cross seal colony, Sandwich Harbour guided 4x4 tour (dunes meet ocean).</div>
+        <div class="itinerary-day"><strong>Day 14-15: Damaraland.</strong> Track desert-adapted elephants, visit Twyfelfontein rock engravings (UNESCO).</div>
+        <div class="itinerary-day"><strong>Day 16: Return to Windhoek.</strong> Drop 4x4. Fly to Maun (Botswana).</div>
+        <div class="itinerary-day"><strong>Day 17-20: Okavango Delta & Chobe.</strong> Mokoro canoe safaris, luxury tented camps, massive elephant herds.</div>
+        <div class="itinerary-day"><strong>Day 21: Victoria Falls.</strong> Sunset cruise on Zambezi, guided walk to Livingstone's "Smoke that Thunders."</div>
+    </section>
+
+    <!-- NAMIBIA SELF-DRIVE DETAIL -->
+    <section id="namibia-section" class="section">
+        <h2>🏜️ Namibia 7-Day Self-Drive Loop</h2>
+        <div class="info-box">
+            <p><strong>Route:</strong> Windhoek ➔ Sossusvlei ➔ Swakopmund ➔ Damaraland ➔ Windhoek (1,500+ km)</p>
+            <p><strong>Vehicle:</strong> 4x4 with rooftop tent, dual battery system, two spare tires, high-lift jack.</p>
+        </div>
+        <div class="itinerary-day"><strong>Day 1: Windhoek → Sossusvlei (315km / 5hrs).</strong> C26→C14 gravel. Camp at Sesriem.</div>
+        <div class="itinerary-day"><strong>Day 2: Sossusvlei & Deadvlei.</strong> Deflate tires to 1.5 bar for final 5km soft sand. Climb Dune 45.</div>
+        <div class="itinerary-day"><strong>Day 3: Sossusvlei → Swakopmund (350km / 5.5hrs).</strong> Via Solitaire, Kuiseb Canyon.</div>
+        <div class="itinerary-day"><strong>Day 4: Swakopmund & Skeleton Coast.</strong> Cape Cross seal colony, Sandwich Harbour dunes.</div>
+        <div class="itinerary-day"><strong>Day 5: Swakopmund → Damaraland (330km / 4.5hrs).</strong> Mount Brandberg, Herero craft stalls.</div>
+        <div class="itinerary-day"><strong>Day 6: Damaraland.</strong> Desert elephant tracking (local guide), Twyfelfontein rock art.</div>
+        <div class="itinerary-day"><strong>Day 7: Damaraland → Windhoek (430km / 5hrs).</strong> B1 highway back to capital.</div>
+        <div class="visa-card">
+            <h3>🚨 4x4 Driving Rules</h3>
+            <ul>
+                <li>Max speed on gravel: 80 km/h (50 mph)</li>
+                <li>Deflate tires: 1.8 bar for gravel / 1.4 bar for sand</li>
+                <li>Two spare tires mandatory</li>
+                <li>Never drive after dark (wildlife on roads)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- YEAR-ROUND SEASONS -->
+    <section id="seasons-section" class="section">
+        <h2>📅 Year-Round Operational Matrix</h2>
+        <div class="grid">
+            <div class="card"><div class="card-content"><h3>☀️ May–Sept (Peak Dry)</h3><p>Best wildlife viewing. Okavango annual flood. Gravel roads safest. Nights near freezing (0-5°C). Peak pricing. Book 6+ months ahead.</p></div></div>
+            <div class="card"><div class="card-content"><h3>🍂 Oct–Nov (Shoulder)</h3><p>Extreme heat (40°C+). Excellent game viewing. Lower prices. AC mandatory. Roads still passable.</p></div></div>
+            <div class="card"><div class="card-content"><h3>🌧️ Dec–Apr (Green Season)</h3><p>Lush landscapes. Lowest prices. Cape Town weather best (warm/dry). Namibia gravel roads at risk of washouts. Avoid rooftop camping.</p></div></div>
+        </div>
+        <div class="health-notice">
+            <h3>⚠️ Corporate Travel Advisory</h3>
+            <p><strong>Dec–April:</strong> Upgrade from rooftop tents to hard-sided lodges (rain destroys morale).<br>
+            <strong>May–Sept:</strong> Issue sub-zero sleeping bags for Namibia camping.<br>
+            <strong>Malaria Zone:</strong> Botswana & Victoria Falls (Dec–April mandatory prophylaxis).</p>
+        </div>
+    </section>
+
+    <!-- SAFETY & WAIVER -->
+    <section id="safety-section" class="section">
+        <h2>🛡️ Staff Safety Brief & Liability Waiver</h2>
+        <div class="info-box">
+            <h3>🚗 Vehicle & Gravel Road Safety</h3>
+            <ul>
+                <li><strong>The Golden Rule:</strong> Max 80 km/h on gravel. Loose gravel acts like ice.</li>
+                <li><strong>Tire Pressure:</strong> Check every morning. Deflate to 1.8 bar (gravel) / 1.4 bar (sand).</li>
+                <li><strong>No Night Driving:</strong> Large animals (kudu, elephants) stand on roads after dark.</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <h3>🏕️ Unfenced Camp Etiquette</h3>
+            <ul>
+                <li>Never leave tent after dark (predators walk through camp)</li>
+                <li>Keep tent zipped fully (snakes, scorpions, mosquitoes)</li>
+                <li>No food/cosmetics in tents (attracts hyenas and elephants)</li>
+            </ul>
+        </div>
+        <div class="legal-waiver">
+            <h3>⚖️ Corporate Liability Waiver Template</h3>
+            <p><strong>EMPLOYEE ACKNOWLEDGMENT OF RISK AND RELEASE OF LIABILITY</strong></p>
+            <p>I understand that my participation involves an unguided, self-drive vehicle excursion through remote desert and wilderness regions.</p>
+            <p>1. I recognize that driving on unpaved gravel, sand, and salt roads presents severe hazards. I agree to adhere to the 80 km/h gravel speed cap and tire deflation protocols.</p>
+            <p>2. I understand that portions take place in unfenced wilderness with wild predators. I agree to stay inside my tent/vehicle after nightfall.</p>
+            <p>3. I agree to take prescribed malaria chemoprophylaxis when indicated and keep my satellite tracking device active.</p>
+            <p>4. Negligent deviation from stated safety protocols (speeding, driving intoxicated, leaving designated tracks) results in forfeiture of corporate coverage and may lead to disciplinary action.</p>
+            <p><em>Employee Signature: ____________________  Date: _______________</em></p>
+        </div>
+    </section>
+
+    <!-- BUDGET & INSURANCE -->
+    <section id="budget-section" class="section">
+        <h2>💰 Budget & Insurance Framework</h2>
+        <div class="info-box">
+            <h3>💵 Per Person Budget (3 Weeks, Mid-Range)</h3>
+            <table class="budget-table">
+                <tr><td>Flights & Internal Transfers</td><td>€1,500 – €2,500</td></tr>
+                <tr><td>Accommodations</td><td>€3,000 – €5,000</td></tr>
+                <tr><td>4x4 Vehicle Rental</td><td>€1,200 – €1,800</td></tr>
+                <tr><td>Safety & Medical Evacuation</td><td>€800 – €1,200</td></tr>
+                <tr style="font-weight:bold; background:#f0e6d8;"><td>Total Corporate Investment</td><td>€6,500 – €10,500</td></tr>
+            </table>
+        </div>
+        <div class="visa-card">
+            <h3>🛡️ Insurance Provider Recommendations</h3>
+            <p><strong>SATIB (Safari Travel Insurance Brokers):</strong> Gold standard for African corporate safaris. 24/7 crisis management, air ambulance dispatch to remote bush strips.</p>
+            <p><strong>International SOS / Allianz:</strong> Add Emergency Medical Evacuation Rider for bush-to-hospital helicopter transport.</p>
+            <p><strong>4x4 Zero Excess Coverage:</strong> Must explicitly cover windscreen damage and tyre destruction (gravel spray damage). Warning: Single-vehicle accident clause applies.</p>
+        </div>
+        <div class="info-box">
+            <h3>🔧 Vehicle Hand-Over Inspection Checklist</h3>
+            <ul>
+                <li>✓ Two spare tires (matching tread pattern)</li>
+                <li>✓ Underbody bash plate secured</li>
+                <li>✓ High-lift jack + wooden block</li>
+                <li>✓ Tire pressure gauge + 12V compressor</li>
+                <li>✓ Dual battery system (camp fridge)</li>
+                <li>✓ Rooftop tent zips & mosquito nets intact</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CORPORATE INQUIRY FORM -->
+    <section id="inquiry-section" class="section">
+        <h2>📝 Plan Your Corporate Retreat or Incentive Trip</h2>
+        <div class="inquiry-form">
+            <form id="inquiry-form">
+                <div class="form-group"><input type="text" id="inquiry-name" placeholder="Your Name / Corporate Contact" required></div>
+                <div class="form-group"><input type="email" id="inquiry-email" placeholder="Email Address" required></div>
+                <div class="form-group">
+                    <select id="inquiry-type">
+                        <option value="incentive">Top Performer Incentive (May–Sept)</option>
+                        <option value="retreat">Executive Retreat (Dec–Apr)</option>
+                        <option value="group">Custom Group Safari (Year-round)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="inquiry-budget">
+                        <option value="budget">Budget (~€6,500/person)</option>
+                        <option value="mid" selected>Mid-Range (~€8,500/person)</option>
+                        <option value="luxury">Luxury (~€12,000+/person)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="inquiry-notes" placeholder="Number of participants, preferred months, special requirements (4x4 training, medical evacuation insurance, satellite tracking)..."></textarea>
+                </div>
+                <button type="submit">📧 Send to Corporate Travel Specialist</button>
+            </form>
+            <div id="inquiry-message"></div>
+            <p style="font-size:0.8rem; margin-top:16px; text-align:center;">✅ Licensed Southern Africa DMC | SATIB-compliant safety protocols | Custom itineraries for 2–200 participants</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Southern Africa Explorer — Self-Drive • Fly-In Safaris • Corporate Expeditions</p>
+        <p>🏜️ Namib Desert | 🦁 Okavango Delta | 🌊 Victoria Falls | 🚙 4x4 Overland</p>
+    </div>
+</footer>
+
+<script>
+    const southernCountries = [
+        { name: "South Africa", highlights: "Cape Town, Kruger NP, Garden Route, Winelands", economy: "Gold, diamonds, tourism" },
+        { name: "Namibia", highlights: "Sossusvlei dunes, Skeleton Coast, Etosha, Damaraland", economy: "Diamonds, uranium, tourism" },
+        { name: "Botswana", highlights: "Okavango Delta, Chobe River, Moremi GR, Kalahari", economy: "Diamonds, tourism" },
+        { name: "Zimbabwe", highlights: "Victoria Falls, Hwange NP, Great Zimbabwe ruins", economy: "Mining, agriculture" },
+        { name: "Zambia", highlights: "Victoria Falls (Zambian side), South Luangwa", economy: "Copper, tourism" },
+        { name: "Eswatini & Lesotho", highlights: "Mountain kingdoms, traditional culture", economy: "Textiles, water" }
+    ];
+
+    $(document).ready(function() {
+        // Navigation
+        $('.nav-btn').on('click', function() {
+            const sectionId = $(this).data('section');
+            $('.nav-btn').removeClass('active');
+            $(this).addClass('active');
+            $('.section').removeClass('active');
+            $(`#${sectionId}-section`).addClass('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Render countries
+        function renderCountries() {
+            let html = '';
+            southernCountries.forEach(c => {
+                html += `
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>📍 ${c.name}</h3>
+                            <p><strong>🏛️ Highlights:</strong> ${c.highlights}</p>
+                            <p><strong>💰 Key Industries:</strong> ${c.economy}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#countries-grid').html(html);
+        }
+        renderCountries();
+
+        // Inquiry form submission (NO allergy alert included)
+        $('#inquiry-form').on('submit', function(e) {
+            e.preventDefault();
+            const name = $('#inquiry-name').val();
+            const email = $('#inquiry-email').val();
+            if (!name || !email) {
+                $('#inquiry-message').html('<div class="message" style="background:#f8d7da;color:#721c24;">❌ Please fill in contact details.</div>');
+                return;
+            }
+            $('#inquiry-message').html('<div class="message success">✅ Inquiry sent! A Southern Africa corporate travel specialist will respond within 24 hours with a custom proposal, safety brief, and budget estimate.</div>');
+            $('#inquiry-form')[0].reset();
+            setTimeout(() => $('#inquiry-message').html(''), 5000);
+        });
+    });
+</script>
+</body>
+</html>
